@@ -1,0 +1,16 @@
+CREATE Database company_db;
+
+CREATE TABLE employees(
+     employee_id	INT,
+     employee_name	VARCHAR(100),
+    designation	VARCHAR(50),
+    department	VARCHAR(50),
+    salary	DOUBLE
+);
+
+INSERT INTO employees VALUES (1,"sandhya","hod","AIDS",200000);
+
+SELECT *FROM employees WHERE salary > 3000;
+
+DELETE FROM employees WHERE id = 105;
+
