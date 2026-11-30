@@ -1,0 +1,15 @@
+CREATE database college_db;
+
+CREATE TABLE studet(
+    student_id INT,
+    student_name VARCHAR(100),
+    age INT,
+    depatment VARCHAR(50),
+    marks DOUBLE
+);
+
+INSERT INTO student VALUES (1,"sandhya",21,"AIDS",36.00);
+
+SELECT *FROM student WHERE marks>75;
+
+UPDATE student  SET marks = 89 WHERE student_id = 101;
