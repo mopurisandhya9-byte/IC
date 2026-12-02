@@ -1,0 +1,8 @@
+Layer       Responsibilities
+model       stores student data(shema declaretion)
+database    connects java with sql(connection)
+dao         sql database operations(prepared statmens)
+service     contains applicatoin/bussines logics
+main        provides application entry points 
+
+
