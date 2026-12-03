@@ -1,0 +1,4 @@
+
+discountAmount = price * discount / 100;
+        
+finalBill = price - discountAmount;
