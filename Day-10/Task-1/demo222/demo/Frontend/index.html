@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>College Student Details</h1>
+        <p>Student Management System</p>
+
+        <div class="search">
+            <input type="text" id="search"
+                   placeholder="Search student name...">
+
+            <button onclick="loadStudents()">Refresh</button>
+        </div>
+
+        <h3 id="message">Loading data...</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Admission Date</th>
+                    <th>Fee Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentData">
+            </tbody>
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
