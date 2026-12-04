@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Bank Account Management System</h1>
+            <p>Account Details Dashboard</p>
+        </header>
+
+        <div class="top-section">
+            <h2>Account List</h2>
+
+            <div class="actions">
+                <input type="text" id="searchInput"
+                       placeholder="Search accounts...">
+
+                <button onclick="loadAccounts()">Refresh</button>
+            </div>
+        </div>
+
+        <p id="message">Loading account details...</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Account Holder</th>
+                        <th>Account Number</th>
+                        <th>Account Type</th>
+                        <th>Balance</th>
+                        <th>Branch Name</th>
+                        <th>Phone Number</th>
+                        <th>Account Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="accountTable"></tbody>
+            </table>
+        </div>
+
+        <footer>
+            Bank Account Management System
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

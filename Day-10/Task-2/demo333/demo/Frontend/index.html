@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Employee Management System</h1>
+            <p>Employee Details Dashboard</p>
+        </header>
+
+        <div class="top-section">
+            <h2>Employee List</h2>
+
+            <div class="actions">
+                <input type="text" id="searchInput"
+                    placeholder="Search employees...">
+
+                <button onclick="loadEmployees()">
+                    Refresh Data
+                </button>
+            </div>
+        </div>
+
+        <p id="message">Loading employee data...</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Joining Date</th>
+                        <th>Phone Number</th>
+                        <th>Salary</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeTable">
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            Employee Management System
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

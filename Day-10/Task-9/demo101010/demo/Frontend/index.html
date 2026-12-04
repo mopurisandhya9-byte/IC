@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <h2>🎓 StudentCare</h2>
+    <span>Enrollment Management System</span>
+  </header>
+
+  <main class="container">
+    <section class="heading">
+      <div>
+        <h1>Enrollment Dashboard</h1>
+        <p>Manage and monitor all student enrollment records.</p>
+      </div>
+      <button id="refreshBtn">↻ Refresh Data</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Enrollments</p>
+        <h2 id="totalCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Completed</p>
+        <h2 id="completedCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Active</p>
+        <h2 id="activeCount">0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Pending Fees</p>
+        <h2 id="pendingFees">₹0</h2>
+      </div>
+    </section>
+
+    <section class="records-card">
+      <div class="records-heading">
+        <div>
+          <h2>Enrollment Records</h2>
+          <p>Existing records retrieved from the database</p>
+        </div>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search student name..."
+        >
+      </div>
+
+      <p id="message" class="message">Loading data...</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Course Name</th>
+              <th>Trainer Name</th>
+              <th>Course Fee (₹)</th>
+              <th>Amount Paid (₹)</th>
+              <th>Pending Fees (₹)</th>
+              <th>Enrollment Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="enrollmentTable"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="recordCount">Showing 0 records</span>
+        <span>StudentCare Management System</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
