@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Package Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">✈ TRAVEL<span>HUB</span></div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#" class="menu active">▦ Dashboard</a>
+    <a href="#packageForm" class="menu">＋ Add Package</a>
+    <a href="#packageList" class="menu">▤ All Packages</a>
+
+    <div class="sidebar-bottom">
+        <div class="profile-icon">T</div>
+        <div>
+            <strong>Travel Admin</strong>
+            <small>Administrator</small>
+        </div>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Travel Dashboard</h2>
+            <p>Manage your travel packages easily</p>
+        </div>
+
+        <div class="admin">
+            <span>● System Online</span>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p>WELCOME BACK!</p>
+            <h1>Explore & Manage Your Packages 🌍</h1>
+            <p>Manage destinations, pricing and travel schedules.</p>
+        </div>
+        <div class="welcome-icon">✈️</div>
+    </section>
+
+    <!-- DASHBOARD CARDS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">✈</div>
+            <p>Total Packages</p>
+            <h2 id="totalPackages">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">📍</div>
+            <p>Total Destinations</p>
+            <h2 id="totalDestinations">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">₹</div>
+            <p>Average Price</p>
+            <h2 id="averagePrice">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">📅</div>
+            <p>Total Travel Days</p>
+            <h2 id="totalDays">0</h2>
+        </div>
+
+    </section>
+
+    <!-- PACKAGE FORM -->
+
+    <section class="panel" id="packageForm">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="formHeading">Add New Travel Package</h2>
+                <p>Enter the package details below</p>
+            </div>
+
+            <span class="tag" id="formMode">NEW PACKAGE</span>
+        </div>
+
+        <form id="travelForm">
+
+            <input type="hidden" id="packageId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Package Name *</label>
+                    <input type="text" id="packageName"
+                        placeholder="Ex: Goa Holiday Package"
+                        maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination *</label>
+                    <input type="text" id="destination"
+                        placeholder="Ex: Goa"
+                        maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Duration (Days) *</label>
+                    <input type="number" id="durationDays"
+                        placeholder="Ex: 5" min="1" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Package Price (₹) *</label>
+                    <input type="number" id="packagePrice"
+                        placeholder="Ex: 25000" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Accommodation Type *</label>
+                    <select id="accommodationType" required>
+                        <option value="">Select Accommodation</option>
+                        <option value="Budget Hotel">Budget Hotel</option>
+                        <option value="Standard Hotel">Standard Hotel</option>
+                        <option value="Luxury Hotel">Luxury Hotel</option>
+                        <option value="5 Star Hotel">5 Star Hotel</option>
+                        <option value="Resort">Resort</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Homestay">Homestay</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date *</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn" id="submitBtn">
+                    ＋ Add Package
+                </button>
+
+                <button type="button" class="secondary-btn"
+                    onclick="resetForm()">
+                    ↻ Reset
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- PACKAGE LIST -->
+
+    <section class="panel" id="packageList">
+
+        <div class="section-heading">
+            <div>
+                <h2>Travel Packages</h2>
+                <p>View, search, edit and delete packages</p>
+            </div>
+
+            <button class="refresh-btn" onclick="loadPackages()">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="search-area">
+
+            <input type="text" id="searchInput"
+                placeholder="🔍 Search by name, destination or accommodation..."
+                oninput="renderPackages()">
+
+            <input type="number" id="searchId"
+                placeholder="Search by ID" min="1">
+
+            <button class="search-btn" onclick="searchById()">
+                Search ID
+            </button>
+
+            <button class="clear-btn" onclick="clearSearch()">
+                Clear
+            </button>
+
+        </div>
+
+        <div class="table-info">
+            <span id="recordCount">0 Records</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>PACKAGE NAME</th>
+                        <th>DESTINATION</th>
+                        <th>DURATION</th>
+                        <th>PRICE</th>
+                        <th>ACCOMMODATION</th>
+                        <th>START DATE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="packageTableBody">
+                    <tr>
+                        <td colspan="8" class="empty">
+                            Loading packages...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 TravelHub | Travel Package Management System
+    </footer>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
