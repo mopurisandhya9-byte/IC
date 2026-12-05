@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">🏢 <span>APARTMENT</span></div>
+
+    <div class="side-title">MAIN MENU</div>
+
+    <a href="#" class="active">▦ Dashboard</a>
+    <a href="#apartmentForm">＋ Add Apartment</a>
+    <a href="#apartmentTable">▤ Apartment Records</a>
+
+    <div class="sidebar-bottom">
+        <div class="side-icon">🏠</div>
+        <h3>Apartment Manager</h3>
+        <p>Manage your properties easily.</p>
+    </div>
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <p class="welcome">PROPERTY MANAGEMENT</p>
+            <h1>Apartment Dashboard</h1>
+            <p class="subtitle">Manage apartments, owners and occupancy details.</p>
+        </div>
+
+        <button class="refresh-btn" onclick="loadApartments()">
+            ↻ Refresh
+        </button>
+    </header>
+
+    <!-- Dashboard Cards -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">🏢</div>
+            <p>Total Apartments</p>
+            <h2 id="totalCount">0</h2>
+            <span>All registered apartments</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Occupied Apartments</p>
+            <h2 id="occupiedCount">0</h2>
+            <span>Currently occupied</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">⌂</div>
+            <p>Vacant Apartments</p>
+            <h2 id="vacantCount">0</h2>
+            <span>Available apartments</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">₹</div>
+            <p>Total Monthly Rent</p>
+            <h2 id="totalRent">₹0</h2>
+            <span>Combined monthly rent</span>
+        </div>
+
+    </section>
+
+    <!-- Apartment Form -->
+
+    <section class="form-section" id="apartmentForm">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="formTitle">Add New Apartment</h2>
+                <p>Enter apartment details below</p>
+            </div>
+
+            <span class="form-tag" id="formTag">NEW APARTMENT</span>
+        </div>
+
+        <form id="apartmentFormElement">
+
+            <input type="hidden" id="apartmentId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Apartment Number *</label>
+                    <input type="text" id="apartmentNumber"
+                        placeholder="Example: A101" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Owner Name *</label>
+                    <input type="text" id="ownerName"
+                        placeholder="Enter owner name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Floor Number *</label>
+                    <input type="number" id="floorNumber"
+                        placeholder="Enter floor number"
+                        min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Rooms *</label>
+                    <input type="number" id="numberOfRooms"
+                        placeholder="Enter number of rooms"
+                        min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Rent (₹) *</label>
+                    <input type="number" id="monthlyRent"
+                        placeholder="Enter monthly rent"
+                        min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Occupancy Status *</label>
+                    <select id="occupancyStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="OCCUPIED">OCCUPIED</option>
+                        <option value="VACANT">VACANT</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    ＋ Add Apartment
+                </button>
+
+                <button type="button" class="cancel-btn"
+                    onclick="resetForm()">
+                    Clear Form
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Search Section -->
+
+    <section class="records-section" id="apartmentTable">
+
+        <div class="section-heading records-heading">
+            <div>
+                <h2>Apartment Records</h2>
+                <p>View, search, edit and delete apartment details.</p>
+            </div>
+            <span class="record-count" id="recordCount">0 Records</span>
+        </div>
+
+        <div class="search-row">
+
+            <input type="text" id="searchInput"
+                placeholder="Search apartment number, owner or status..."
+                oninput="renderApartments()">
+
+            <input type="number" id="searchId"
+                placeholder="Search by ID" min="1">
+
+            <button onclick="searchApartmentById()" class="search-btn">
+                Search ID
+            </button>
+
+            <button onclick="clearSearch()" class="clear-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>APARTMENT</th>
+                        <th>OWNER NAME</th>
+                        <th>FLOOR</th>
+                        <th>ROOMS</th>
+                        <th>MONTHLY RENT</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="apartmentTableBody">
+                    <tr>
+                        <td colspan="8" class="empty">
+                            Loading apartments...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Apartment Management System © 2026
+        <span>Powered by Spring Boot & MySQL</span>
+    </footer>
+
+</div>
+
+<!-- Notification -->
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

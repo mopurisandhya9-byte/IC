@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Patient Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>🏥 MediCare</h2>
+        <span>Hospital Management System</span>
+    </header>
+
+    <main class="container">
+
+        <section class="heading">
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Manage and monitor all hospital patient records.</p>
+            </div>
+            <button id="refreshBtn">↻ Refresh Data</button>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Patients</p>
+                <h2 id="totalPatients">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Admitted Patients</p>
+                <h2 id="admittedPatients">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Discharged Patients</p>
+                <h2 id="dischargedPatients">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Age</p>
+                <h2 id="averageAge">0</h2>
+            </div>
+        </section>
+
+        <section class="records-card">
+
+            <div class="records-heading">
+                <div>
+                    <h2>Patient Records</h2>
+                    <p>Existing patient details retrieved from the database</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search patient name..."
+                >
+            </div>
+
+            <p id="message" class="message">Loading data...</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient Name</th>
+                            <th>Age</th>
+                            <th>Disease</th>
+                            <th>Doctor Name</th>
+                            <th>Gender</th>
+                            <th>Phone Number</th>
+                            <th>Room Number</th>
+                            <th>Admission Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientsTable"></tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="recordCount">Showing 0 records</span>
+                <span>MediCare Hospital Management</span>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courier Parcel Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            📦 Courier Management
+        </div>
+
+        <div class="header-right">
+            <span class="live">● System Online</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="heading">
+            <div>
+                <h1>Parcel Dashboard</h1>
+                <p>Manage courier parcels and delivery information</p>
+            </div>
+
+            <button class="add-btn" onclick="openForm()">
+                + Add New Parcel
+            </button>
+        </div>
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Parcels</h3>
+                <h2 id="totalCount">0</h2>
+                <span>All registered parcels</span>
+            </div>
+
+            <div class="card">
+                <h3>Booked</h3>
+                <h2 id="bookedCount">0</h2>
+                <span>New bookings</span>
+            </div>
+
+            <div class="card">
+                <h3>In Transit</h3>
+                <h2 id="transitCount">0</h2>
+                <span>On the way</span>
+            </div>
+
+            <div class="card">
+                <h3>Delivered</h3>
+                <h2 id="deliveredCount">0</h2>
+                <span>Successfully delivered</span>
+            </div>
+
+        </div>
+
+        <!-- PARCEL FORM -->
+
+        <div class="form-container" id="formContainer">
+
+            <div class="form-heading">
+                <h2 id="formTitle">Add New Parcel</h2>
+
+                <button class="close-btn" onclick="closeForm()">
+                    ✕
+                </button>
+            </div>
+
+            <form id="parcelForm">
+
+                <input type="hidden" id="parcelId">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Parcel Number</label>
+                        <input type="text" id="parcelNumber"
+                            placeholder="Enter parcel number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sender Name</label>
+                        <input type="text" id="senderName"
+                            placeholder="Enter sender name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Receiver Name</label>
+                        <input type="text" id="receiverName"
+                            placeholder="Enter receiver name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Parcel Weight (KG)</label>
+                        <input type="number" id="parcelWeight"
+                            placeholder="Enter weight" min="0.01"
+                            step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Parcel Type</label>
+                        <select id="parcelType" required>
+                            <option value="">Select Type</option>
+                            <option value="DOCUMENT">DOCUMENT</option>
+                            <option value="PACKAGE">PACKAGE</option>
+                            <option value="FRAGILE">FRAGILE</option>
+                            <option value="ELECTRONICS">ELECTRONICS</option>
+                            <option value="OTHER">OTHER</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Delivery Status</label>
+                        <select id="deliveryStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="BOOKED">BOOKED</option>
+                            <option value="IN_TRANSIT">IN_TRANSIT</option>
+                            <option value="DELIVERED">DELIVERED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Delivery Address</label>
+                        <textarea id="deliveryAddress"
+                            placeholder="Enter complete delivery address"
+                            required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Booking Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="save-btn" id="submitBtn">
+                        Save Parcel
+                    </button>
+
+                    <button type="button" class="cancel-btn"
+                        onclick="closeForm()">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="table-container">
+
+            <div class="table-heading">
+                <div>
+                    <h2>Parcel Records</h2>
+                    <p>View and manage all courier parcels</p>
+                </div>
+
+                <button class="refresh-btn" onclick="loadParcels()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="filters">
+
+                <input type="text" id="searchInput"
+                    placeholder="🔍 Search parcel, sender or receiver..."
+                    oninput="displayParcels()">
+
+                <select id="statusFilter" onchange="displayParcels()">
+                    <option value="">All Status</option>
+                    <option value="BOOKED">BOOKED</option>
+                    <option value="IN_TRANSIT">IN_TRANSIT</option>
+                    <option value="DELIVERED">DELIVERED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Parcel Number</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Weight</th>
+                            <th>Type</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Booking Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="parcelTable">
+
+                        <tr>
+                            <td colspan="10" class="empty">
+                                Loading parcel records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="footer">
+                <span id="recordCount">0 records found</span>
+                <span>Courier Management System</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST MESSAGE -->
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
